@@ -1,0 +1,70 @@
+"use client";
+import { usePathname } from "next/navigation";
+import { useApp } from "@/lib/store";
+import { Dashboard } from "./Dashboard";
+import { StudentsPage, StudentProfile } from "./Students";
+import { ParentsPage, TeachersPage, TeacherProfile, ClassesPage, ClassProfile, SubjectsPage, StaffPage, RoomsPage, UsersPage } from "./People";
+import { TurnstilesPage, AccessLogPage, AttendancePage, LateAbsencePage } from "./Control";
+import { SchedulePage, LessonsPage, GradesPage, HomeworkPage } from "./Learning";
+import { PaymentsPage, DebtsPage, TransactionsPage, DiscountsPage } from "./Finance";
+import { KitchenPage } from "./Kitchen";
+import { TelegramPage, SmsPage, BroadcastsPage } from "./Comms";
+import { ReportsPage, StatisticsPage, SettingsPage } from "./Analytics";
+import { EarlyWarningPage, TestsPage, LibraryPage, ClubsPage } from "./Modules";
+import { PayrollPage, RequestsPage, ProcurementPage, ForecastPage, AssistantPage } from "./Modules2";
+import { PickupPage } from "./Pickup";
+import { AdmissionsPage, BehaviorPage, ParentAppPage } from "./Modules3";
+import { StudentAppPage } from "./Apps";
+import { PageHeader, EmptyState } from "@/components/ui";
+
+export function Router() {
+  const path = usePathname();
+  const { role } = useApp();
+  const [a, id] = path.split("/").filter(Boolean);
+  switch (a) {
+    case undefined: return <Dashboard />;
+    case "students": return id ? <StudentProfile id={id} /> : <StudentsPage />;
+    case "parents": return <ParentsPage />;
+    case "teachers": return id ? <TeacherProfile id={id} /> : <TeachersPage />;
+    case "classes": return id ? <ClassProfile id={decodeURIComponent(id)} /> : <ClassesPage />;
+    case "subjects": return <SubjectsPage />;
+    case "turnstiles": return <TurnstilesPage />;
+    case "access-log": return <AccessLogPage />;
+    case "attendance": return <AttendancePage />;
+    case "late-absence": return <LateAbsencePage />;
+    case "schedule": return <SchedulePage />;
+    case "lessons": return <LessonsPage />;
+    case "grades": return <GradesPage />;
+    case "homework": return <HomeworkPage />;
+    case "payments": return <PaymentsPage />;
+    case "debts": return <DebtsPage />;
+    case "transactions": return <TransactionsPage />;
+    case "discounts": return <DiscountsPage />;
+    case "kitchen": return <KitchenPage />;
+    case "staff": return <StaffPage />;
+    case "rooms": return <RoomsPage />;
+    case "telegram": return <TelegramPage />;
+    case "sms": return <SmsPage />;
+    case "broadcasts": return <BroadcastsPage />;
+    case "reports": return <ReportsPage />;
+    case "statistics": return <StatisticsPage />;
+    case "settings": return <SettingsPage />;
+    case "users": return <UsersPage />;
+    case "early-warning": return <EarlyWarningPage />;
+    case "tests": return <TestsPage />;
+    case "library": return <LibraryPage />;
+    case "clubs": return <ClubsPage />;
+    case "payroll": return <PayrollPage />;
+    case "requests": return <RequestsPage />;
+    case "procurement": return <ProcurementPage />;
+    case "forecast": return <ForecastPage />;
+    case "assistant": return <AssistantPage />;
+    case "pickup": return <PickupPage />;
+    case "admissions": return <AdmissionsPage />;
+    case "behavior": return <BehaviorPage />;
+    case "parent-app": return <ParentAppPage />;
+    case "student-app": return <StudentAppPage />;
+    default:
+      return (<><PageHeader title="Страница не найдена" /><EmptyState title="Такого раздела нет" text={`Роль: ${role}. Выберите раздел в меню слева.`} /></>);
+  }
+}

@@ -1,0 +1,10 @@
+# Скрипты Windows всегда с переносами CRLF (иначе cmd и PowerShell на компьютере школы читают их с ошибками).
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Остальной код хранится с LF.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.css text eol=lf
